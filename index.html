@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClimaTrack — Live Weather & Forecast</title>
+<meta name="description" content="ClimaTrack: live weather, 24-hour and 7-day forecasts for any city. Weather, Wherever You Are.">
+<meta property="og:title" content="ClimaTrack — Live Weather & Forecast">
+<meta property="og:description" content="Weather, Wherever You Are.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.svg" alt="ClimaTrack logo" width="36" height="36"><span>ClimaTrack</span></div>
+    <nav id="nav">
+      <button data-go="home"><i data-lucide="house"></i><span>Home</span></button>
+      <button data-go="current"><i data-lucide="cloud-sun"></i><span>Current Weather</span></button>
+      <button data-go="hourly"><i data-lucide="clock"></i><span>Hourly Forecast</span></button>
+      <button data-go="daily"><i data-lucide="calendar-days"></i><span>7-Day Forecast</span></button>
+      <button data-go="highlights"><i data-lucide="gauge"></i><span>Weather Highlights</span></button>
+      <button data-go="sun"><i data-lucide="sunrise"></i><span>Sunrise & Sunset</span></button>
+      <button data-go="favs"><i data-lucide="heart"></i><span>Favourite Locations</span></button>
+      <button data-go="recent"><i data-lucide="history"></i><span>Recent Searches</span></button>
+      <button data-go="settings"><i data-lucide="settings"></i><span>Settings</span></button>
+      <button data-go="about"><i data-lucide="info"></i><span>About ClimaTrack</span></button>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn" id="menuBtn" aria-label="Toggle navigation menu"><i data-lucide="menu"></i></button>
+      <div class="search">
+        <i data-lucide="search"></i>
+        <input id="q" type="search" placeholder="Search for a city…" autocomplete="off" role="combobox" aria-label="Search for a city" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+        <ul id="sugg" role="listbox" hidden></ul>
+      </div>
+      <button class="icon-btn" data-act="geo" aria-label="Detect my location"><i data-lucide="locate-fixed"></i></button>
+      <div class="seg" role="group" aria-label="Temperature unit"><button data-u="c">°C</button><button data-u="f">°F</button></div>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle light or dark theme"></button>
+    </header>
+    <main>
+      <div id="msg" class="msg" role="status" hidden></div>
+      <section id="hero" data-v="home current" class="hero card"><p>Loading weather…</p></section>
+      <section id="alerts" data-v="home current"></section>
+      <section data-v="home current highlights"><h2>Weather Highlights</h2><div id="hl" class="grid"></div></section>
+      <section data-v="home hourly"><h2>Next 24 hours</h2><div id="hourly" class="hourly"></div></section>
+      <section data-v="home daily"><h2>7-Day Forecast</h2><div id="daily" class="daily"></div></section>
+      <section data-v="home sun"><h2>Sunrise &amp; Sunset</h2><div id="sun" class="card"></div></section>
+      <section data-v="favs" hidden><h2>Favourite Locations</h2><div id="favs" class="list"></div></section>
+      <section data-v="recent" hidden><h2>Recent Searches</h2><div id="recent" class="list"></div><p><button class="btn" data-act="clrRecent"><i data-lucide="trash-2"></i>Clear history</button></p></section>
+      <section data-v="settings" hidden><h2>Settings</h2>
+        <div class="card set">
+          <div><span>Theme</span><div class="seg"><button data-t="dark">Dark</button><button data-t="light">Light</button></div></div>
+          <div><span>Temperature unit</span><div class="seg"><button data-u="c">°C</button><button data-u="f">°F</button></div></div>
+          <div><span>Default location</span><span><button class="btn" data-act="setDef">Use current city</button> <button class="btn" data-act="clrDef">Clear</button></span></div>
+          <div><span>Geolocation</span><button class="btn" data-act="geo"><i data-lucide="locate-fixed"></i>Detect my location</button></div>
+          <div><span>Favourite cities</span><button class="btn" data-go="favs">Manage</button></div>
+          <div><span>Recent searches</span><button class="btn" data-act="clrRecent">Clear</button></div>
+          <div><span>Preferences</span><button class="btn" data-act="reset">Reset to defaults</button></div>
+        </div>
+      </section>
+      <section data-v="about" hidden><h2>About ClimaTrack</h2>
+        <div class="card"><p>ClimaTrack shows live conditions, a 24-hour forecast and a 7-day outlook for any city. City search and forecasts use Open-Meteo; current conditions use OpenWeather when an API key is set in <code>config.js</code>.</p>
+        <p class="muted">Alerts shown here are calculated from forecast values. They are not official government warnings. Preferences, favourites and history stay in your browser only.</p></div>
+      </section>
+    </main>
+    <footer>
+      <div class="fb"><img src="assets/logo.svg" alt="" width="28" height="28" loading="lazy"><div><b>ClimaTrack</b><br><small>Weather, Wherever You Are.</small></div></div>
+      <small>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) and <a href="https://openweathermap.org/">OpenWeather</a>.</small>
+      <small><a href="#about" data-go="about">About ClimaTrack</a> · Privacy: preferences are stored only in your browser.</small>
+      <small>© <span id="yr">2026</span> ClimaTrack. All rights reserved.</small>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
